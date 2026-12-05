@@ -41,5 +41,5 @@ use the editor.
 - Map the volume slider to squared audio amplitude in the shared provider; this gives the loud end a more noticeable loudness adjustment without restarting playback.
 - Generate the homepage's editorial payload with scripts/prepare-homepage.py and load discovery through bounded directory/artist queries; this keeps the supplied catalog out of the browser bundle and preserves its track identifiers.
 - Label homepage countdowns as editorial selections unless measured chart data is available; this avoids presenting catalog order as live popularity rankings.
-- Use the catalog host's attachment download endpoint in the shared download control, deriving its source song ID from the preserved track identifier; this avoids cross-origin fetch restrictions and leaves playback uninterrupted.
+- Use the catalog host's attachment download endpoint in the shared download control, loading it in a hidden frame with a temporary "Downloading…" state and deriving its source song ID from the preserved track identifier; this avoids cross-origin fetch restrictions, new tabs, and playback interruption.
 - Present the global player as an accessible full-screen dialog that minimises to a compact bar, keeping audio mounted outside the dialog; this allows browsing, keyboard dismissal, and uninterrupted playback.
