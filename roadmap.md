@@ -55,3 +55,10 @@ Remaining external action: publish when ready; published-site verification requi
 - [x] Add About, Privacy, Terms and Copyright pages linked from the footer.
 - [x] Add canonical page URLs and defer sitemap creation until a public URL exists.
 - [x] Add focused tests and verify desktop/mobile navigation, sharing and uninterrupted playback.
+
+# Hero play, animated logo, and easier song links
+- [x] Hero play button switches to pause and back.
+- [x] Logo bars animate only while music plays.
+- [x] Bigger song and musician text; titles open song pages, names open musician pages.
+- [x] Tapping a song thumbnail starts it and opens the full-screen player.
+- [x] Verify on a phone-sized screen.

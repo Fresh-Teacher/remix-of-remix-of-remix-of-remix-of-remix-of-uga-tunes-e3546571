@@ -3,7 +3,7 @@ import { Link } from '@tanstack/react-router';
 import { useQueryClient } from '@tanstack/react-query';
 import { ArrowDown, ArrowRight, ChevronLeft, ChevronRight, LoaderCircle, Pause, Play, Shuffle } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { Artwork, SongCard, TrackRow } from './CatalogUI';
+import { Artwork, PlayArtwork, SongCard, TrackRow } from './CatalogUI';
 import { useMusicPlayer } from './MusicPlayerProvider';
 import { discoveryOptions, uniqueTracks } from '@/lib/music/home';
 import type { MusicTrack } from '@/lib/music/types';
@@ -17,7 +17,15 @@ export function HomeShelf({ title, eyebrow, children, artist = false }: { title:
 export function QuickPick({ track, queue }: { track: MusicTrack; queue: MusicTrack[] }) {
   const player = useMusicPlayer();
   const active = player.currentTrack?.id === track.id && player.currentTrack.artistId === track.artistId;
-  return <Button variant="ghost" className={`home-quick-pick ${active ? 'is-active' : ''}`} aria-label={`${active && (player.isPlaying || player.isLoading) ? 'Pause' : 'Play'} quick pick ${track.title}`} onClick={() => active ? player.toggle() : player.playTrack(track, queue)}><Artwork src={track.cover} name={track.title} /><span className="min-w-0"><strong>{track.title}</strong><small>{track.artist}</small></span>{active && player.isLoading ? <LoaderCircle className="motion-safe:animate-spin" /> : active && player.isPlaying ? <Pause /> : <Play />}</Button>;
+  const busy = active && (player.isPlaying || player.isLoading);
+  return <div className={`home-quick-pick ${active ? 'is-active' : ''}`}>
+    <PlayArtwork track={track} queue={queue} />
+    <span className="min-w-0 home-quick-text">
+      <Link to="/song/$artistId/$songId" params={{ artistId: track.artistId, songId: track.id }} preload={false} className="home-quick-title">{track.title}</Link>
+      <Link to="/artist/$artistId" params={{ artistId: track.artistId }} preload={false} className="home-quick-artist">{track.artist}</Link>
+    </span>
+    <Button variant="ghost" size="icon" className="home-quick-play" aria-label={`${busy ? 'Pause' : 'Play'} ${track.title}`} onClick={() => active ? player.toggle() : player.playTrack(track, queue)}>{active && player.isLoading ? <LoaderCircle className="motion-safe:animate-spin" /> : active && player.isPlaying ? <Pause /> : <Play />}</Button>
+  </div>;
 }
 
 export function HomeCountdown({ tracks }: { tracks: MusicTrack[] }) {

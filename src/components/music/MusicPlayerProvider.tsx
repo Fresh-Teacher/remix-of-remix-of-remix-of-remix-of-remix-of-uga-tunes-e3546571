@@ -176,6 +176,9 @@ function VolumeIcon({ volume }: { volume: number }) {
   {level >= 3 && <path d="M21 4v16" />}
  </svg>;
 }
+const EXPAND_EVENT = 'ugatunes:expand-player';
+/** Asks the global player to show its full-screen view. */
+export function openFullPlayer() { window.dispatchEvent(new Event(EXPAND_EVENT)); }
 export function GlobalMusicPlayer() {
  const p = useMusicPlayer();
  const [expanded, setExpanded] = useState(true);
@@ -187,6 +190,11 @@ export function GlobalMusicPlayer() {
  useEffect(() => {
   if (!track) { setExpanded(true); setQueueOpen(false); setVolumeOpen(false); setSettingsOpen(false); }
  }, [track]);
+ useEffect(() => {
+  const open = () => setExpanded(true);
+  window.addEventListener(EXPAND_EVENT, open);
+  return () => window.removeEventListener(EXPAND_EVENT, open);
+ }, []);
  if (!track) return null;
  const minimise = () => { setExpanded(false); setQueueOpen(false); setVolumeOpen(false); setSettingsOpen(false); };
  const pauseLabel = p.isPlaying || p.isLoading ? 'Pause' : 'Play';

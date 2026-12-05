@@ -43,3 +43,4 @@ use the editor.
 - Label homepage countdowns as editorial selections unless measured chart data is available; this avoids presenting catalog order as live popularity rankings.
 - Use the catalog host's attachment download endpoint in the shared download control, loading it in a hidden frame with a temporary "Downloading…" state and deriving its source song ID from the preserved track identifier; this avoids cross-origin fetch restrictions, new tabs, and playback interruption.
 - Present the global player as an accessible full-screen dialog that minimises to a compact bar, keeping audio mounted outside the dialog; this allows browsing, keyboard dismissal, and uninterrupted playback.
+- Song artwork uses the shared PlayArtwork control, which plays the track and requests the full-screen player via a window event; this keeps the player's open state inside the global player.

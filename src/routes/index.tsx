@@ -1,10 +1,10 @@
 import { createFileRoute, Link } from '@tanstack/react-router';
 import { useSuspenseQuery } from '@tanstack/react-query';
 import { useFeaturedCarousel } from '@/hooks/use-featured-carousel';
-import { ArrowRight, AudioLines, ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react';
+import { ArrowRight, AudioLines, ChevronLeft, ChevronRight, LoaderCircle, Pause, Play } from 'lucide-react';
 import { homeOptions } from '@/lib/music/home';
 import { musicHead } from '@/lib/music/catalog';
-import { ArtistCard, SongCard, Artwork, CatalogError, MissingMusic } from '@/components/music/CatalogUI';
+import { ArtistCard, SongCard, Artwork, PlayArtwork, CatalogError, MissingMusic } from '@/components/music/CatalogUI';
 import { HomeShelf, HomeCountdown, HomeDiscovery, QuickPick } from '@/components/music/HomeShelves';
 import { useMusicPlayer } from '@/components/music/MusicPlayerProvider';
 import { Button } from '@/components/ui/button';
@@ -34,14 +34,14 @@ function Discover() {
       }}>
       <div className="spotlight-viewport" ref={carousel.viewport}><div className="spotlight-rail">
         {featured.map((t, i) => <article key={`${t.artistId}-${t.id}`} className="spotlight-slide" aria-roledescription="slide" aria-label={`${i + 1} of ${featured.length}`} inert={i !== active}>
-          <Artwork src={t.cover} name={t.title} />
+          <PlayArtwork track={t} queue={data.featured} className="spotlight-art" />
           <div className="spotlight-caption">
             <div className="min-w-0">
               <p className="spotlight-label">Featured song</p>
               <Link to="/song/$artistId/$songId" params={{ artistId: t.artistId, songId: t.id }} className="spotlight-title">{t.title}</Link>
               <Link to="/artist/$artistId" params={{ artistId: t.artistId }} className="block truncate text-sm text-muted-foreground">{t.artist}</Link>
             </div>
-            <Button className="rounded-full shrink-0" size="icon" aria-label={`Play featured ${t.title}`} onClick={() => player.playTrack(t, data.featured)}><Play fill="currentColor" /></Button>
+            {(() => { const on = player.currentTrack?.id === t.id && player.currentTrack.artistId === t.artistId; const busy = on && (player.isPlaying || player.isLoading); return <Button className="rounded-full shrink-0 spotlight-play" size="icon" aria-label={`${busy ? 'Pause' : 'Play'} featured ${t.title}`} onClick={() => on ? player.toggle() : player.playTrack(t, data.featured)}>{on && player.isLoading ? <LoaderCircle className="motion-safe:animate-spin" /> : busy ? <Pause fill="currentColor" /> : <Play fill="currentColor" />}</Button>; })()}
           </div>
         </article>)}
       </div></div>
