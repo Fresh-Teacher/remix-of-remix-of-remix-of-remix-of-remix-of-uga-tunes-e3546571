@@ -17,7 +17,7 @@ export function DownloadButton({ track, player = false }: { track: MusicTrack; p
   const url = songDownloadUrl(track);
   const label = `Download ${track.title}`;
   const [downloading, setDownloading] = useState(false);
-  const timer = useRef<number>();
+  const timer = useRef<number | undefined>(undefined);
   useEffect(() => () => window.clearTimeout(timer.current), []);
   const idleText = player ? 'Download' : 'Download song';
   const content = downloading
