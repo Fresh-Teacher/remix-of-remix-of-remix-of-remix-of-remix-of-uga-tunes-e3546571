@@ -27,7 +27,7 @@ function SearchPage() {
     <SearchForm key={q} value={q} onSearch={text => { void navigate({ search: { q: text, page: 1 } }); }} />
     {q.trim().length >= 2 && <>
       {data.artists.length > 0 && <Section title="Artists"><div className="music-shelf">{data.artists.map(artist => <ArtistCard key={artist.id} artist={artist} />)}</div></Section>}
-      {data.songs.length > 0 && <Section title="Songs"><div className="divide-y divide-border">{data.songs.map(song => <Link key={`${song.artistId}-${song.id}`} to="/song/$artistId/$songId" params={{ artistId: song.artistId, songId: song.id }} preload={false} className="block py-4 hover:text-primary"><p className="font-semibold">{song.title}</p><p className="mt-1 text-sm text-muted-foreground">{song.artist}</p></Link>)}</div></Section>}
+      {data.songs.length > 0 && <Section title="Songs"><div className="divide-y divide-border">{data.songs.map(song => <div key={`${song.artistId}-${song.id}`} className="py-3"><Link to="/song/$artistId/$songId" params={{ artistId: song.artistId, songId: song.id }} preload={false} className="block w-fit max-w-full py-1 text-base font-semibold hover:text-primary hover:underline">{song.title}</Link><Link to="/artist/$artistId" params={{ artistId: song.artistId }} preload={false} className="block w-fit max-w-full py-1 text-sm text-muted-foreground hover:text-primary hover:underline">{song.artist}</Link></div>)}</div></Section>}
       {!data.artists.length && !data.songs.length && <p className="py-8 text-muted-foreground">No matches on this page.</p>}
       <div className="mt-6 flex items-center gap-4">
         <Button variant="outline" disabled={page <= 1} onClick={() => { void navigate({ search: { q, page: page - 1 } }); }}>Previous</Button>

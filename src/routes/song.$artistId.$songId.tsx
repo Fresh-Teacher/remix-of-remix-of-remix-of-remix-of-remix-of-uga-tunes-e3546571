@@ -5,7 +5,7 @@ import { useState } from 'react';
 import { artistOptions, musicHead } from '@/lib/music/catalog';
 import { homeOptions } from '@/lib/music/home';
 import { songInArtist } from '@/lib/music/types';
-import { Artwork, TrackRow, Section, SongCard, CatalogError, MissingMusic } from '@/components/music/CatalogUI';
+import { PlayArtwork, TrackRow, Section, SongCard, CatalogError, MissingMusic } from '@/components/music/CatalogUI';
 import { useMusicPlayer } from '@/components/music/MusicPlayerProvider';
 import { ShareButton } from '@/components/music/ShareButton';
 import { DownloadButton } from '@/components/music/DownloadButton';
@@ -83,7 +83,7 @@ function SongPage() {
     </nav>
 
     <div className="profile-header song-profile">
-      <Artwork src={track.cover} name={`${track.title} cover artwork`} className="song-profile-art" />
+      <PlayArtwork track={track} queue={artist.tracks} name={`${track.title} cover artwork`} className="song-profile-art" />
       <div className="min-w-0">
         <p className="profile-kicker">Song · Audio stream</p>
         <h1>{track.title}</h1>

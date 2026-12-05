@@ -3,7 +3,7 @@ import { Link } from '@tanstack/react-router';
 import { useQueryClient } from '@tanstack/react-query';
 import { ArrowDown, ArrowRight, ChevronLeft, ChevronRight, LoaderCircle, Pause, Play, Shuffle } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { Artwork, PlayArtwork, SongCard, TrackRow } from './CatalogUI';
+import { PlayArtwork, SongCard, TrackRow } from './CatalogUI';
 import { useMusicPlayer } from './MusicPlayerProvider';
 import { discoveryOptions, uniqueTracks } from '@/lib/music/home';
 import type { MusicTrack } from '@/lib/music/types';
